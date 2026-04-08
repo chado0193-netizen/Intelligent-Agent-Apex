@@ -54,12 +54,14 @@ export class ToolRegistry {
     };
   }> {
     return this.getAll().map((tool) => {
-      const required = Object.entries(tool.parameters)
+      const params = tool.parameters ?? {};
+
+      const required = Object.entries(params)
         .filter(([, def]) => def.required)
         .map(([name]) => name);
 
       const properties: Record<string, unknown> = {};
-      for (const [paramName, paramDef] of Object.entries(tool.parameters)) {
+      for (const [paramName, paramDef] of Object.entries(params)) {
         properties[paramName] = {
           type: paramDef.type,
           description: paramDef.description,
