@@ -365,7 +365,7 @@ type AutopilotTask = {
 };
 
 // ─── Canvas Panel ─────────────────────────────────────────────────
-function CanvasPanel({ tasks, onRefresh, isRefreshing }: { tasks: AutopilotTask[]; onRefresh: () => void; isRefreshing: boolean }) {
+function CanvasPanel({ tasks, onRefresh, isRefreshing, onClose }: { tasks: AutopilotTask[]; onRefresh: () => void; isRefreshing: boolean; onClose: () => void }) {
   const [selectedTask, setSelectedTask] = useState<AutopilotTask | null>(null);
 
   const statusConfig: Record<string, { icon: React.ReactNode; color: string; label: string }> = {
@@ -390,14 +390,24 @@ function CanvasPanel({ tasks, onRefresh, isRefreshing }: { tasks: AutopilotTask[
           </div>
           <span className="text-xs font-bold text-white/70">Autopilot Tasks</span>
         </div>
-        <motion.button
-          whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.85 }}
-          onClick={onRefresh}
-          className="p-1.5 rounded-lg text-white/25 hover:text-white/60 hover:bg-white/6 transition-all"
-          title="Refresh tasks"
-        >
-          <RefreshCw className={cn("w-3.5 h-3.5", isRefreshing && "animate-spin")} />
-        </motion.button>
+        <div className="flex items-center gap-1">
+          <motion.button
+            whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.85 }}
+            onClick={onRefresh}
+            className="p-1.5 rounded-lg text-white/25 hover:text-white/60 hover:bg-white/6 transition-all"
+            title="Refresh tasks"
+          >
+            <RefreshCw className={cn("w-3.5 h-3.5", isRefreshing && "animate-spin")} />
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.85 }}
+            onClick={onClose}
+            className="p-1.5 rounded-lg text-white/25 hover:text-red-400/70 hover:bg-red-500/8 transition-all"
+            title="Close panel"
+          >
+            <X className="w-3.5 h-3.5" />
+          </motion.button>
+        </div>
       </div>
 
       <div className="flex-1 overflow-y-auto p-2 space-y-2">
@@ -1218,6 +1228,7 @@ export default function ChatPage() {
             tasks={autopilotTasks}
             onRefresh={fetchAutopilotTasks}
             isRefreshing={canvasRefreshing}
+            onClose={() => setCanvasOpen(false)}
           />
         )}
       </AnimatePresence>
